@@ -100,17 +100,23 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 15px 8px;
+  gap: 8px;
+  padding: 12px;
+  min-width: 0;
 }
 
 .timer {
   color: #d4d0c4;
-  font-size: clamp(15px, 3.5vw, 23px);
+  font-size: clamp(12px, 2.5vw, 20px);
   font-weight: bold;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.5px;
-  white-space: nowrap;
+  letter-spacing: 0;
+  text-align: center;
+  line-height: 1.8;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  flex: 1;
 }
 
 .lightning {
@@ -193,9 +199,14 @@ body {
   }
 
   .timer-display {
-    gap: 6px;
+  gap: 4px;
+  padding: 10px 5px;
   }
-
+  
+  .timer {
+  font-size: 12px;
+  }
+  
   .lightning {
     font-size: 23px;
   }
@@ -239,7 +250,7 @@ body {
       </div>
 
       <div class="progress-info">
-        <span>COUNTDOWN PROGRESS</span>
+        <span>CYCLE PROGRESS</span>
         <span id="progressPercent">100%</span>
       </div>
 
