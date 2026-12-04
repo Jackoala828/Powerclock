@@ -18,80 +18,39 @@ body {
   justify-content: center;
   align-items: center;
   background: #101827;
-  color: #d8d0b5;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, sans-serif;
+  color: #d4d0c4;
   padding: 20px;
 }
 
-.container {
-  width: 100%;
-  max-width: 560px;
-}
-
-/* Header */
-
-.header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 10px 12px;
-  border-bottom: 1px solid rgba(197, 169, 111, 0.5);
-  margin-bottom: 14px;
-}
-
-.header-icon {
-  width: 34px;
-  height: 34px;
-  border: 1px solid #c4a66b;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #c4a66b;
-  font-size: 21px;
-}
-
-.header-title {
-  font-size: 17px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  color: #c4ae7f;
-}
-
-/* Main panel */
-
 .panel {
-  border: 2px solid #63a66b;
-  padding: 10px 20px 20px;
-  background: rgba(0, 0, 0, 0.48);
+  width: 100%;
+  max-width: 650px;
+  padding: 22px;
+  border: 2px solid #39ff88;
+  border-radius: 8px;
+  background: rgba(5, 15, 25, 0.95);
   box-shadow:
-    0 0 8px rgba(73, 177, 105, 0.2),
-    0 0 30px rgba(73, 177, 105, 0.08);
+    0 0 12px rgba(57, 255, 136, 0.35),
+    inset 0 0 15px rgba(57, 255, 136, 0.08);
 }
-
-/* Active status */
 
 .status {
-  font-size: 34px;
-  font-weight: 300;
-  letter-spacing: 3px;
-  color: #a8a69b;
-  margin: 0 0 12px;
-}
-
-/* Countdown */
-
-.countdown-box {
-  border: 1px solid rgba(190, 164, 112, 0.45);
-  padding: 16px;
-  background: rgba(0, 0, 0, 0.3);
+  color: #39ff88;
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(57, 255, 136, 0.7);
+  margin-bottom: 25px;
 }
 
 .countdown-label {
-  font-size: 17px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-  color: #c4ae7f;
-  margin-bottom: 10px;
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  color: #d4d0c4;
 }
 
 .timer-display {
@@ -100,26 +59,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px;
+  gap: 12px;
+  padding: 18px 12px;
   min-width: 0;
-}
-
-.timer {
-  color: #d4d0c4;
-  font-size: clamp(12px, 2.5vw, 20px);
-  font-weight: bold;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  text-align: center;
-  line-height: 1.8;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  min-width: 0;
-  flex: 1;
 }
 
 .lightning {
+  flex: 0 0 auto;
   color: #ffd84d;
   font-size: 28px;
   text-shadow:
@@ -127,88 +73,97 @@ body {
     0 0 12px rgba(255, 213, 75, 0.8);
 }
 
-/* Progress bar */
-
-.progress-section {
-  margin-top: 18px;
-  border: 1px solid rgba(190, 164, 112, 0.4);
-  padding: 3px;
-  background: #101510;
+.timer {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
 }
 
-.progress-track {
-  height: 34px;
-  position: relative;
-  background: #15251a;
+.time-unit {
+  min-width: 0;
+}
+
+.time-number {
+  display: block;
+  color: #d4d0c4;
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-label {
+  display: block;
+  margin-top: 5px;
+  color: #9da9a4;
+  font-size: clamp(10px, 2vw, 13px);
+  text-transform: lowercase;
+}
+
+.progress-container {
+  width: 100%;
+  height: 12px;
+  margin-top: 22px;
+  background: #26333a;
+  border: 1px solid rgba(57, 255, 136, 0.35);
   overflow: hidden;
 }
 
-.progress-fill {
-  height: 100%;
+.progress-bar {
   width: 100%;
-  background: linear-gradient(
-    90deg,
-    #15552d,
-    #23813e,
-    #35a14e
-  );
-  box-shadow: 0 0 15px rgba(55, 190, 87, 0.35);
-  transition: width 0.8s linear;
+  height: 100%;
+  background: #39ff88;
+  box-shadow: 0 0 10px #39ff88;
+  transition: width 1s linear;
 }
 
-.progress-text {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #f1f1e8;
-  font-size: 16px;
-  font-weight: bold;
-  text-shadow: 0 1px 3px #000;
-  letter-spacing: 0.5px;
-  pointer-events: none;
-}
-
-/* Progress information */
-
-.progress-info {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 9px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: #929b8e;
+.footer {
+  margin-top: 12px;
+  text-align: center;
+  color: #39ff88;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
 @media (max-width: 480px) {
-  .panel {
-    padding: 10px 12px 15px;
-  }
-
-  .status {
-    font-size: 29px;
-  }
-
-  .countdown-box {
+  body {
     padding: 12px;
   }
 
+  .panel {
+    padding: 15px 12px;
+  }
+
+  .status {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
   .countdown-label {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .timer-display {
-  gap: 4px;
-  padding: 10px 5px;
+    gap: 6px;
+    padding: 14px 6px;
   }
-  
-  .timer {
-  font-size: 12px;
-  }
-  
+
   .lightning {
-    font-size: 23px;
+    font-size: 22px;
+  }
+
+  .timer {
+    gap: 4px;
+  }
+
+  .time-number {
+    font-size: clamp(17px, 5vw, 23px);
+  }
+
+  .time-label {
+    font-size: 10px;
   }
 }
 </style>
@@ -216,166 +171,151 @@ body {
 
 <body>
 
-<div class="container">
+<div class="panel">
 
-  <div class="header">
-    <div class="header-icon">◆</div>
-    <div class="header-title">BASE SHIELDS</div>
+  <div class="status">ACTIVE</div>
+
+  <div class="countdown-label">
+    POWER DOWN IN:
   </div>
 
-  <div class="panel">
+  <div class="timer-display">
 
-    <div class="status">ACTIVE</div>
+    <div class="lightning">⚡</div>
 
-    <div class="countdown-box">
+    <div class="timer">
 
-      <div class="countdown-label">
-        POWER DOWN IN:
+      <div class="time-unit">
+        <span class="time-number" id="days">0</span>
+        <span class="time-label">Days</span>
       </div>
 
-      <div class="timer-display">
-        <div class="timer" id="countdown">
-          20 Days 20 Hours 35 Minutes 00 Seconds
-        </div>
-        <div class="lightning">⚡</div>
+      <div class="time-unit">
+        <span class="time-number" id="hours">0</span>
+        <span class="time-label">Hours</span>
       </div>
 
-      <div class="progress-section">
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-          <div class="progress-text" id="progressText">
-            CIRCUIT STABLE
-          </div>
-        </div>
+      <div class="time-unit">
+        <span class="time-number" id="minutes">0</span>
+        <span class="time-label">Minutes</span>
       </div>
 
-      <div class="progress-info">
-        <span>CYCLE PROGRESS</span>
-        <span id="progressPercent">100%</span>
+      <div class="time-unit">
+        <span class="time-number" id="seconds">0</span>
+        <span class="time-label">Seconds</span>
       </div>
 
     </div>
+  </div>
 
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="footer" id="footer">
+    CIRCUIT STABLE
   </div>
 
 </div>
 
 <script>
 
-// ==================================
-// COUNTDOWN SETTINGS
-// ==================================
+// ==========================================
+// 1. COUNTDOWN TARGET DATE
+// ==========================================
 
-// Current remaining time
-const remainingDays = 19;
-const remainingHours = 20;
-const remainingMinutes = 35;
-const remainingSeconds = 0;
+// Set the fixed ending date and time.
+// Format: YYYY-MM-DDTHH:MM:SS+08:00
+// +08:00 means Taiwan / Singapore time.
 
-// Progress bar total duration
+const targetDate = "2026-12-25T00:00:00+08:00";
+
+
+// ==========================================
+// 2. PROGRESS BAR TOTAL DURATION
+// ==========================================
+
+// Set the total duration represented by the progress bar.
+// These values are independent of the target date.
+
 const totalDays = 20;
 const totalHours = 20;
 const totalMinutes = 35;
-const totalExtraSeconds = 0;
+const totalSecondsExtra = 0;
 
-// ==================================
-// CALCULATIONS
-// ==================================
 
-// Convert current remaining time into seconds
-const initialSeconds =
-  remainingDays * 86400 +
-  remainingHours * 3600 +
-  remainingMinutes * 60 +
-  remainingSeconds;
+// ==========================================
+// 3. CALCULATIONS
+// ==========================================
 
-// Convert progress bar total duration into seconds
-const totalSeconds =
+const targetTime = new Date(targetDate).getTime();
+
+const totalDuration =
   totalDays * 86400 +
   totalHours * 3600 +
   totalMinutes * 60 +
-  totalExtraSeconds;
+  totalSecondsExtra;
 
-// Unique storage key
-const storageKey =
-  "countdown_v4_" +
-  `${remainingDays}_${remainingHours}_${remainingMinutes}_${remainingSeconds}_` +
-  `${totalDays}_${totalHours}_${totalMinutes}_${totalExtraSeconds}`;
 
-// Restore countdown or start a new one
-let endTime = localStorage.getItem(storageKey);
-
-if (endTime === null) {
-  endTime = Date.now() + initialSeconds * 1000;
-  localStorage.setItem(storageKey, endTime);
-} else {
-  endTime = Number(endTime);
-}
-
-// ==================================
-// UPDATE COUNTDOWN
-// ==================================
+// ==========================================
+// 4. UPDATE COUNTDOWN
+// ==========================================
 
 function updateCountdown() {
 
   const now = Date.now();
 
-  // Remaining seconds
   const remaining = Math.max(
     0,
-    Math.ceil((endTime - now) / 1000)
+    Math.ceil((targetTime - now) / 1000)
   );
 
-  // Convert seconds into units
   const days = Math.floor(remaining / 86400);
+
   const hours = Math.floor((remaining % 86400) / 3600);
+
   const minutes = Math.floor((remaining % 3600) / 60);
+
   const seconds = remaining % 60;
 
-  // Display countdown
-  document.getElementById("countdown").textContent =
-    `${days} Days ` +
-    `${hours} Hours ` +
-    `${minutes} Minutes ` +
-    `${seconds} Seconds`;
 
-  // Calculate remaining percentage
-  const progress = totalSeconds > 0
+  document.getElementById("days").textContent = days;
+
+  document.getElementById("hours").textContent = hours;
+
+  document.getElementById("minutes").textContent = minutes;
+
+  document.getElementById("seconds").textContent = seconds;
+
+
+  // Progress bar
+
+  const progress = totalDuration > 0
     ? Math.max(0, Math.min(100,
-        (remaining / totalSeconds) * 100))
+        (remaining / totalDuration) * 100))
     : 0;
 
-  // Update progress bar
-  document.getElementById("progressFill").style.width =
+  document.getElementById("progressBar").style.width =
     progress + "%";
 
-  // Update percentage display
-  document.getElementById("progressPercent").textContent =
-    Math.floor(progress) + "%";
 
-  // Countdown completed
+  // Countdown finished
+
   if (remaining <= 0) {
-
-    document.getElementById("countdown").textContent =
-      "0 Days 0 Hours 0 Minutes 0 Seconds";
-
-    document.getElementById("progressFill").style.width = "0%";
-
-    document.getElementById("progressPercent").textContent = "0%";
-
-    document.getElementById("progressText").textContent =
-      "POWER DOWN COMPLETE";
-
+    document.getElementById("footer").textContent =
+      "POWER DOWN";
   } else {
-
-    document.getElementById("progressText").textContent =
+    document.getElementById("footer").textContent =
       "CIRCUIT STABLE";
-
   }
+
 }
 
-// Start
+
+// Update immediately, then every second.
+
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
 
 </script>
