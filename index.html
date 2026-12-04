@@ -1,12 +1,15 @@
 
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的倒计时</title>
+<title>Countdown System</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -15,132 +18,317 @@ body {
   justify-content: center;
   align-items: center;
   background: #101827;
-  color: white;
-  font-family: Arial, sans-serif;
+  color: #d8d0b5;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 20px;
 }
 
 .container {
-  text-align: center;
-  width: 90%;
-  max-width: 900px;
+  width: 100%;
+  max-width: 560px;
 }
 
-h1 {
-  font-size: clamp(28px, 5vw, 48px);
-  margin-bottom: 15px;
+/* Top header */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 12px;
+  border-bottom: 1px solid rgba(197, 169, 111, 0.5);
+  margin-bottom: 14px;
 }
 
-.subtitle {
-  color: #a9b9ce;
-  margin-bottom: 45px;
+.header-icon {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #c4a66b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c4a66b;
+  font-size: 21px;
+}
+
+.header-title {
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #c4ae7f;
+}
+
+/* Main panel */
+
+.panel {
+  border: 2px solid #63a66b;
+  padding: 10px 20px 20px;
+  background: rgba(0, 0, 0, 0.48);
+  box-shadow:
+    0 0 8px rgba(73, 177, 105, 0.2),
+    0 0 30px rgba(73, 177, 105, 0.08);
+  position: relative;
+}
+
+/* Active status */
+
+.status {
+  font-size: 34px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  color: #a8a69b;
+  margin: 0 0 5px;
+}
+
+/* Countdown box */
+
+.countdown-box {
+  border: 1px solid rgba(190, 164, 112, 0.45);
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.countdown-label {
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #c4ae7f;
+  margin-bottom: 10px;
+}
+
+.timer-display {
+  min-height: 55px;
+  border: 1px solid rgba(190, 164, 112, 0.4);
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px;
 }
 
 .timer {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-}
-
-.unit {
-  background: #202e42;
-  padding: 25px 10px;
-  border-radius: 15px;
-}
-
-.number {
-  font-size: clamp(30px, 7vw, 65px);
+  color: #d4d0c4;
+  font-size: clamp(19px, 4vw, 25px);
   font-weight: bold;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
 }
 
-.label {
-  color: #a9b9ce;
-  margin-top: 10px;
+.lightning {
+  color: #e5c75d;
+  font-size: 28px;
+  text-shadow: 0 0 10px rgba(255, 213, 75, 0.5);
 }
 
-#message {
-  margin-top: 30px;
-  color: #a9b9ce;
+/* Progress bar */
+
+.progress-section {
+  margin-top: 18px;
+  border: 1px solid rgba(190, 164, 112, 0.4);
+  padding: 3px;
+  background: #101510;
 }
 
-@media (max-width: 500px) {
-  .timer { gap: 7px; }
-  .unit { padding: 18px 4px; }
+.progress-track {
+  height: 34px;
+  position: relative;
+  background: #15251a;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    #15552d,
+    #23813e,
+    #35a14e
+  );
+  box-shadow: 0 0 15px rgba(55, 190, 87, 0.35);
+  transition: width 0.8s ease;
+}
+
+.progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #f1f1e8;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 0 1px 3px #000;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+}
+
+/* Progress information */
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #929b8e;
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 10px 12px 15px;
+  }
+
+  .status {
+    font-size: 29px;
+  }
+
+  .countdown-box {
+    padding: 12px;
+  }
+
+  .countdown-label {
+    font-size: 15px;
+  }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
-  <h1 id="title">距离目标日期还有</h1>
-  <div class="subtitle" id="subtitle">COUNTDOWN TO THE BIG DAY</div>
 
-  <div class="timer">
-    <div class="unit">
-      <div class="number" id="days">00</div>
-      <div class="label">天</div>
-    </div>
-    <div class="unit">
-      <div class="number" id="hours">00</div>
-      <div class="label">小时</div>
-    </div>
-    <div class="unit">
-      <div class="number" id="minutes">00</div>
-      <div class="label">分钟</div>
-    </div>
-    <div class="unit">
-      <div class="number" id="seconds">00</div>
-      <div class="label">秒</div>
-    </div>
+<div class="container">
+
+  <div class="header">
+    <div class="header-icon">◆</div>
+    <div class="header-title">BASE SHIELDS</div>
   </div>
 
-  <div id="message"></div>
+  <div class="panel">
+
+    <div class="status">ACTIVE</div>
+
+    <div class="countdown-box">
+
+      <div class="countdown-label">
+        POWER DOWN IN:
+      </div>
+
+      <div class="timer-display">
+        <div class="timer" id="countdown">
+          00d 00h 00m
+        </div>
+        <div class="lightning">ϟ</div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-text" id="progressText">
+            CIRCUIT STABLE
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-info">
+        <span>21-DAY CYCLE</span>
+        <span id="progressPercent">0%</span>
+      </div>
+
+    </div>
+
+  </div>
+
 </div>
 
 <script>
-// ===== 在这里修改倒计时设置 =====
 
-const targetDate = "2027-01-01T00:00:00";
-const pageTitle = "距离目标日期还有";
-const subtitle = "COUNTDOWN TO THE BIG DAY";
+// ==================================
+// COUNTDOWN SETTINGS
+// ==================================
 
-// =================================
+// Enter your remaining time here
+const remainingDays = 20;
+const remainingHours = 20;
+const remainingMinutes = 35;
 
-document.getElementById("title").textContent = pageTitle;
-document.getElementById("subtitle").textContent = subtitle;
-document.title = pageTitle;
+// ==================================
+
+// Convert everything into seconds
+const totalSeconds =
+  remainingDays * 86400 +
+  remainingHours * 3600 +
+  remainingMinutes * 60;
+
+// Save countdown state in this browser.
+// Changing any setting automatically starts a new countdown.
+const storageKey = "countdown_" +
+  `${remainingDays}_${remainingHours}_${remainingMinutes}`;
+
+let endTime = localStorage.getItem(storageKey);
+
+if (endTime === null) {
+  endTime = Date.now() + totalSeconds * 1000;
+  localStorage.setItem(storageKey, endTime);
+} else {
+  endTime = Number(endTime);
+}
 
 function updateCountdown() {
-  const now = new Date().getTime();
-  const target = new Date(targetDate).getTime();
-  const diff = target - now;
 
-  if (isNaN(target)) {
-    document.getElementById("message").textContent = "目标日期格式错误";
-    return;
+  const now = Date.now();
+
+  // Calculate remaining seconds
+  let remainingSeconds = Math.max(
+    0,
+    Math.ceil((endTime - now) / 1000)
+  );
+
+  // Countdown display
+  const days = Math.floor(remainingSeconds / 86400);
+  const hours = Math.floor((remainingSeconds % 86400) / 3600);
+  const minutes = Math.floor((remainingSeconds % 3600) / 60);
+  const seconds = remainingSeconds % 60;
+
+  const timer = document.getElementById("countdown");
+
+  timer.textContent =
+    `${days}d ${String(hours).padStart(2, "0")}h ` +
+    `${String(minutes).padStart(2, "0")}m ` +
+    `${String(seconds).padStart(2, "0")}s`;
+
+  // Calculate remaining progress percentage
+  const progress = totalSeconds > 0
+    ? (remainingSeconds / totalSeconds) * 100
+    : 0;
+
+  const fill = document.getElementById("progressFill");
+
+  // Progress bar decreases from 100% to 0%
+  fill.style.width = progress + "%";
+
+  document.getElementById("progressPercent").textContent =
+    Math.floor(progress) + "%";
+
+  // Countdown completed
+  if (remainingSeconds <= 0) {
+
+    timer.textContent = "00d 00h 00m 00s";
+
+    document.getElementById("progressText").textContent =
+      "POWER DOWN COMPLETE";
+
+  } else {
+
+    document.getElementById("progressText").textContent =
+      "CIRCUIT STABLE";
+
   }
-
-  if (diff <= 0) {
-    ["days", "hours", "minutes", "seconds"].forEach(id => {
-      document.getElementById(id).textContent = "00";
-    });
-    document.getElementById("message").textContent = "倒计时已经结束！";
-    return;
-  }
-
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor(diff / 3600000) % 24;
-  const minutes = Math.floor(diff / 60000) % 60;
-  const seconds = Math.floor(diff / 1000) % 60;
-
-  document.getElementById("days").textContent = days;
-  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
 </script>
+
 </body>
 </html>
