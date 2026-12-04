@@ -117,9 +117,11 @@ body {
 .lightning {
   color: #e5c75d;
   font-size: 28px;
-  text-shadow: 0 0 10px rgba(255, 213, 75, 0.5);
+  text-shadow:
+    0 0 5px #ffd84d,
+    0 0 12px rgba(255, 213, 75, 0.8);
 }
-
+  
 /* Progress bar */
 
 .progress-section {
@@ -215,9 +217,9 @@ body {
 
       <div class="timer-display">
         <div class="timer" id="countdown">
-          00Day 00Hour 00Minute
+          00d 00h 00m
         </div>
-        <div class="lightning">ϟ</div>
+        <div class="lightning">⚡</div>
       </div>
 
       <div class="progress-section">
@@ -246,10 +248,15 @@ body {
 // COUNTDOWN SETTINGS
 // ==================================
 
-// Enter your remaining time here
+// Current remaining time
 const remainingDays = 19;
 const remainingHours = 20;
 const remainingMinutes = 35;
+
+// Progress bar maximum duration
+const totalDays = 20;
+const totalHours = 20;
+const totalMinutes = 35;
 
 // ==================================
 
@@ -312,7 +319,7 @@ function updateCountdown() {
   // Countdown completed
   if (remainingSeconds <= 0) {
 
-    timer.textContent = "00d 00h 00m 00s";
+    timer.textContent = "00Day 00Hour 00Minute 00Second";
 
     document.getElementById("progressText").textContent =
       "POWER DOWN COMPLETE";
