@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dune: Awakening Base Shield Timer</title>
+<title>DA Base Shield Timer</title>
 
 <style>
 * {
@@ -28,7 +28,7 @@ body {
   max-width: 560px;
 }
 
-/* Top header */
+/* Header */
 
 .header {
   display: flex;
@@ -66,7 +66,6 @@ body {
   box-shadow:
     0 0 8px rgba(73, 177, 105, 0.2),
     0 0 30px rgba(73, 177, 105, 0.08);
-  position: relative;
 }
 
 /* Active status */
@@ -76,10 +75,10 @@ body {
   font-weight: 300;
   letter-spacing: 3px;
   color: #a8a69b;
-  margin: 0 0 5px;
+  margin: 0 0 12px;
 }
 
-/* Countdown box */
+/* Countdown */
 
 .countdown-box {
   border: 1px solid rgba(190, 164, 112, 0.45);
@@ -96,32 +95,32 @@ body {
 }
 
 .timer-display {
-  min-height: 55px;
   border: 1px solid rgba(190, 164, 112, 0.4);
   background: rgba(0, 0, 0, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 10px;
+  padding: 15px 8px;
 }
 
 .timer {
   color: #d4d0c4;
-  font-size: clamp(19px, 4vw, 25px);
+  font-size: clamp(15px, 3.5vw, 23px);
   font-weight: bold;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .lightning {
-  color: #e5c75d;
+  color: #ffd84d;
   font-size: 28px;
   text-shadow:
     0 0 5px #ffd84d,
     0 0 12px rgba(255, 213, 75, 0.8);
 }
-  
+
 /* Progress bar */
 
 .progress-section {
@@ -140,7 +139,7 @@ body {
 
 .progress-fill {
   height: 100%;
-  width: 0%;
+  width: 100%;
   background: linear-gradient(
     90deg,
     #15552d,
@@ -148,7 +147,7 @@ body {
     #35a14e
   );
   box-shadow: 0 0 15px rgba(55, 190, 87, 0.35);
-  transition: width 0.8s ease;
+  transition: width 0.8s linear;
 }
 
 .progress-text {
@@ -192,6 +191,14 @@ body {
   .countdown-label {
     font-size: 15px;
   }
+
+  .timer-display {
+    gap: 6px;
+  }
+
+  .lightning {
+    font-size: 23px;
+  }
 }
 </style>
 </head>
@@ -217,7 +224,7 @@ body {
 
       <div class="timer-display">
         <div class="timer" id="countdown">
-          00d 00h 00m
+          20 Days 20 Hours 35 Minutes 00 Seconds
         </div>
         <div class="lightning">⚡</div>
       </div>
@@ -232,8 +239,8 @@ body {
       </div>
 
       <div class="progress-info">
-        <span>CYCLE REMAINING</span>
-        <span id="progressPercent">0%</span>
+        <span>COUNTDOWN PROGRESS</span>
+        <span id="progressPercent">100%</span>
       </div>
 
     </div>
@@ -252,74 +259,98 @@ body {
 const remainingDays = 19;
 const remainingHours = 20;
 const remainingMinutes = 35;
+const remainingSeconds = 0;
 
-// Progress bar maximum duration
+// Progress bar total duration
 const totalDays = 20;
 const totalHours = 20;
 const totalMinutes = 35;
+const totalExtraSeconds = 0;
 
 // ==================================
+// CALCULATIONS
+// ==================================
 
-// Convert everything into seconds
-const totalSeconds =
+// Convert current remaining time into seconds
+const initialSeconds =
   remainingDays * 86400 +
   remainingHours * 3600 +
-  remainingMinutes * 60;
+  remainingMinutes * 60 +
+  remainingSeconds;
 
-// Save countdown state in this browser.
-// Changing any setting automatically starts a new countdown.
-const storageKey = "countdown_" +
-  `${remainingDays}_${remainingHours}_${remainingMinutes}`;
+// Convert progress bar total duration into seconds
+const totalSeconds =
+  totalDays * 86400 +
+  totalHours * 3600 +
+  totalMinutes * 60 +
+  totalExtraSeconds;
 
+// Unique storage key
+const storageKey =
+  "countdown_v4_" +
+  `${remainingDays}_${remainingHours}_${remainingMinutes}_${remainingSeconds}_` +
+  `${totalDays}_${totalHours}_${totalMinutes}_${totalExtraSeconds}`;
+
+// Restore countdown or start a new one
 let endTime = localStorage.getItem(storageKey);
 
 if (endTime === null) {
-  endTime = Date.now() + totalSeconds * 1000;
+  endTime = Date.now() + initialSeconds * 1000;
   localStorage.setItem(storageKey, endTime);
 } else {
   endTime = Number(endTime);
 }
 
+// ==================================
+// UPDATE COUNTDOWN
+// ==================================
+
 function updateCountdown() {
 
   const now = Date.now();
 
-  // Calculate remaining seconds
-  let remainingSeconds = Math.max(
+  // Remaining seconds
+  const remaining = Math.max(
     0,
     Math.ceil((endTime - now) / 1000)
   );
 
-  // Countdown display
-  const days = Math.floor(remainingSeconds / 86400);
-  const hours = Math.floor((remainingSeconds % 86400) / 3600);
-  const minutes = Math.floor((remainingSeconds % 3600) / 60);
-  const seconds = remainingSeconds % 60;
+  // Convert seconds into units
+  const days = Math.floor(remaining / 86400);
+  const hours = Math.floor((remaining % 86400) / 3600);
+  const minutes = Math.floor((remaining % 3600) / 60);
+  const seconds = remaining % 60;
 
-  const timer = document.getElementById("countdown");
+  // Display countdown
+  document.getElementById("countdown").textContent =
+    `${days} Days ` +
+    `${hours} Hours ` +
+    `${minutes} Minutes ` +
+    `${seconds} Seconds`;
 
-  timer.textContent =
-    `${days}d ${String(hours).padStart(2, "0")}h ` +
-    `${String(minutes).padStart(2, "0")}m ` +
-    `${String(seconds).padStart(2, "0")}s`;
-
-  // Calculate remaining progress percentage
+  // Calculate remaining percentage
   const progress = totalSeconds > 0
-    ? (remainingSeconds / totalSeconds) * 100
+    ? Math.max(0, Math.min(100,
+        (remaining / totalSeconds) * 100))
     : 0;
 
-  const fill = document.getElementById("progressFill");
+  // Update progress bar
+  document.getElementById("progressFill").style.width =
+    progress + "%";
 
-  // Progress bar decreases from 100% to 0%
-  fill.style.width = progress + "%";
-
+  // Update percentage display
   document.getElementById("progressPercent").textContent =
     Math.floor(progress) + "%";
 
   // Countdown completed
-  if (remainingSeconds <= 0) {
+  if (remaining <= 0) {
 
-    timer.textContent = "00Day 00Hour 00Minute 00Second";
+    document.getElementById("countdown").textContent =
+      "0 Days 0 Hours 0 Minutes 0 Seconds";
+
+    document.getElementById("progressFill").style.width = "0%";
+
+    document.getElementById("progressPercent").textContent = "0%";
 
     document.getElementById("progressText").textContent =
       "POWER DOWN COMPLETE";
@@ -332,6 +363,7 @@ function updateCountdown() {
   }
 }
 
+// Start
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
