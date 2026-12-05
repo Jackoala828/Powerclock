@@ -301,7 +301,7 @@ const totalDuration =
 // ==========================================
 // 4. UPDATE COUNTDOWN
 // ==========================================
-
+  
 function updateCountdown() {
 
   const now = Date.now();
@@ -312,43 +312,29 @@ function updateCountdown() {
   );
 
   const days = Math.floor(remaining / 86400);
-
   const hours = Math.floor((remaining % 86400) / 3600);
-
   const minutes = Math.floor((remaining % 3600) / 60);
-
   const seconds = remaining % 60;
 
-
-  document.getElementById("days").textContent = days;
-
-  document.getElementById("hours").textContent = hours;
-
-  document.getElementById("minutes").textContent = minutes;
-
-  document.getElementById("seconds").textContent = seconds;
-
+  // Update countdown display
+  document.getElementById("countdown").textContent =
+    `${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`;
 
   // Progress bar
-
   const progress = totalDuration > 0
     ? Math.max(0, Math.min(100,
         (remaining / totalDuration) * 100))
     : 0;
 
-  document.getElementById("progressBar").style.width =
+  document.getElementById("progressFill").style.width =
     progress + "%";
 
+  document.getElementById("progressPercent").textContent =
+    progress.toFixed(1) + "%";
 
-  // Countdown finished
-
-  if (remaining <= 0) {
-    document.getElementById("footer").textContent =
-      "POWER DOWN";
-  } else {
-    document.getElementById("footer").textContent =
-      "CIRCUIT STABLE";
-  }
+  // Countdown status
+  document.getElementById("progressText").textContent =
+    remaining <= 0 ? "POWER DOWN" : "CIRCUIT STABLE";
 
 }
 
